@@ -5,7 +5,6 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { UserProfile } from './Sidebar';
-import GroceryStocksMap from './GroceryStocksMap';
 import { fetchNearestGrocers, getNearestGrocers, GrocerStore } from '../utils/locationUtils';
 import { evaluateProductSafetyDual } from '../utils/evaluation';
 
@@ -811,10 +810,10 @@ export default function PantryList({
             : "Cadangan gantian produk runcit selamat daripada allergens mengikut geolokasi kedai runcit terdekat:"}
         </p>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="space-y-4">
           
           {/* Alternatives cards */}
-          <div className="lg:col-span-8 space-y-4">
+          <div className="space-y-4">
             {(() => {
               const activeSuggestions = SWAP_SUGGESTIONS.filter(swap => 
                 !adoptedSwapNames.includes(swap.alternativeName) && 
@@ -886,12 +885,12 @@ export default function PantryList({
                           <div className="flex items-center gap-2">
                             <span className="text-sm">🛒</span>
                             <div>
-                              <span className="text-[8.5px] uppercase font-bold text-slate-400 tracking-wider block leading-none mb-1">
-                                {lang === 'en' ? "PURCHASE AT CHOSEN STORE" : "BELI DI KEDAI PILIHAN"}
-                              </span>
-                              <strong className="text-xs font-black text-rose-650 dark:text-rose-400">
-                                {assignedStore.name}
-                              </strong>
+                                <span className="text-[8.5px] uppercase font-bold text-slate-400 tracking-wider block leading-none mb-1">
+                                  {lang === 'en' ? "PURCHASE AT CHOSEN STORE" : "BELI DI KEDAI PILIHAN"}
+                                </span>
+                                <strong className="text-xs font-black text-rose-650 dark:text-rose-400">
+                                  {assignedStore.name}
+                                </strong>
                             </div>
                           </div>
                           
@@ -932,19 +931,6 @@ export default function PantryList({
                 );
               });
             })()}
-          </div>
-
-          {/* Near Grocers lists */}
-          <div className="lg:col-span-4 space-y-3.5">
-            <GroceryStocksMap 
-              userLat={activeGeo.lat}
-              userLng={activeGeo.lng}
-              userCity={activeGeo.city}
-              lang={lang}
-              theme={theme}
-              stores={stores}
-              isLoading={isLoadingStores}
-            />
           </div>
 
         </div>
