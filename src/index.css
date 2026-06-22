@@ -1,0 +1,344 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-primary: #003B73;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #005cac;
+  --color-on-primary-container: #e0f2fe;
+  
+  --color-secondary: #10b981;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #d1fae5;
+  --color-on-secondary-container: #065f46;
+  
+  --color-tertiary: #f59e0b;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #ffedd5;
+  --color-on-tertiary-container: #78350f;
+  --color-tertiary-fixed: #fef08a;
+  --color-tertiary-fixed-dim: #facc15;
+  
+  --color-error: #ef4444;
+  --color-on-error: #ffffff;
+  --color-error-container: #fee2e2;
+  --color-on-error-container: #991b1b;
+  
+  --color-background: #f8fafc;
+  --color-on-background: #0f172a;
+  --color-surface: #ffffff;
+  --color-on-surface: #0f172a;
+  --color-surface-variant: #f1f5f9;
+  --color-on-surface-variant: #334155;
+  
+  --color-outline: #94a3b8;
+  --color-outline-variant: #e2e8f0;
+  
+  --color-surface-container: #f1f5f9;
+  --color-surface-container-low: #f8fafc;
+  --color-surface-container-high: #e2e8f0;
+  --color-surface-container-highest: #cbd5e1;
+  --color-surface-container-lowest: #ffffff;
+  --color-inverse-surface: #0f172a;
+  --color-inverse-on-surface: #f8fafc;
+
+  /* Overriding Tailwind's native rose-X variables to completely re-brand the application color spectrum dynamically */
+  --color-rose-50: #f0f7ff;         /* Super soft light ice blue tint */
+  --color-rose-100: #e0f2fe;        /* Clean sky reflection container fill */
+  --color-rose-105: #d0ebfe;        /* Secondary ice border */
+  --color-rose-150: #bae6fd;        /* Soft cyan accent line */
+  --color-rose-200: #93c5fd;        /* Moderate cyan sky border */
+  --color-rose-250: #60a5fa;        /* Light brand blue */
+  --color-rose-300: #38bdf8;        /* Sky blue highlight */
+  --color-rose-400: #0ea5e9;        /* Bright active cyan-blue */
+  --color-rose-500: #10b981;        /* Vivid corporate Mint/Green */
+  --color-rose-550: #05b793;        /* Emerald/Mint medium */
+  --color-rose-600: #003b73;        /* Signature Deep Blue Logo Primary */
+  --color-rose-650: #002f5c;        /* Rich dark safe blue */
+  --color-rose-700: #002244;        /* Deep ocean luxury blue */
+  --color-rose-750: #001830;        /* Strong midnight focus */
+  --color-rose-800: #001124;        /* Safe night mode surface overlay */
+  --color-rose-850: #000c1a;        /* Elegant dark container background */
+  --color-rose-900: #000711;        /* Dynamic header space bar focus */
+  --color-rose-955: #000308;        /* Perfect high-contrast black backdrop */
+  
+  --animate-safety-pulse: pulse-border 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-vibrate: vibrate 0.35s linear infinite;
+}
+
+@keyframes pulse-border {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.82; transform: scale(1.035); }
+}
+
+@keyframes vibrate {
+  0% { transform: translate(0); }
+  20% { transform: translate(-1.5px, 1.5px); }
+  40% { transform: translate(-1.5px, -1.5px); }
+  60% { transform: translate(1.5px, 1.5px); }
+  80% { transform: translate(1.5px, -1.5px); }
+  100% { transform: translate(0); }
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+}
+
+/* Base resets & styled scrollbars for high polish user experience */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Accessibility, high-contrast, and word visibility enhancement rules */
+
+/* Customizing standard theme colors to provide higher default WCAG contrast in light mode */
+@theme {
+  --color-slate-300: #515f72;
+  --color-slate-400: #475569;
+  --color-slate-500: #334155;
+  --color-slate-600: #1e293b;
+
+  --color-zinc-300: #515f72;
+  --color-zinc-400: #475569;
+  --color-zinc-500: #334155;
+  --color-zinc-600: #1e293b;
+  --color-zinc-650: #111827;
+
+  --color-emerald-500: #047857;
+  --color-emerald-600: #047857;
+  --color-teal-500: #047857;
+  --color-teal-600: #047857;
+
+  --color-amber-500: #b56005;
+  --color-amber-600: #b56005;
+}
+
+/* 2. Seamless dark mode theme property redeterminations */
+.dark {
+  /* Slate/Zinc scales mapped to high-contrast, highly legible silvers/whites for dark background */
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #cbd5e1;
+  --color-slate-600: #ffffff;
+  --color-slate-700: #ffffff;
+  --color-slate-800: #ffffff;
+  --color-slate-900: #ffffff;
+
+  --color-zinc-150: #3f3f46;
+  --color-zinc-300: #cbd5e1;
+  --color-zinc-400: #94a3b8;
+  --color-zinc-500: #cbd5e1;
+  --color-zinc-650: #cbd5e1;
+  --color-zinc-750: #e4e4e7;
+  --color-zinc-950: #0a0f1d; /* Very deep night sky background */
+  
+  /* Distinct contrasting dark slate gray for cards, list items, and modal popups */
+  --color-zinc-900: #1e293b; 
+  --color-zinc-800: #2a3547; 
+
+  --color-emerald-800: #34d399;
+  --color-emerald-750: #34d399;
+  --color-emerald-700: #34d399;
+  --color-emerald-600: #34d399;
+  --color-emerald-500: #34d399;
+  --color-emerald-900: #34d399;
+
+  --color-teal-850: #34d399;
+  --color-teal-800: #34d399;
+  --color-teal-700: #34d399;
+  --color-teal-600: #34d399;
+  --color-teal-500: #34d399;
+
+  --color-amber-800: #fcd34d;
+  --color-amber-805: #fcd34d;
+  --color-amber-700: #fcd34d;
+  --color-amber-600: #fcd34d;
+  --color-amber-500: #fcd34d;
+  --color-amber-900: #fcd34d;
+
+  --color-red-700: #fca5a5;
+  --color-red-800: #fca5a5;
+
+  /* Rose scale redefined globally inside dark mode to shift signature dark blues to elegant, readable cyans */
+  --color-rose-50: #0f172a;
+  --color-rose-100: #1e293b; /* Card container background (dark slate gray) */
+  --color-rose-105: #334155;
+  --color-rose-150: #38bdf8;
+  --color-rose-200: #0ea5e9;
+  --color-rose-250: #0284c7;
+  --color-rose-300: #38bdf8;
+  --color-rose-400: #0ea5e9;
+  --color-rose-500: #34d399; /* emerald success shifts to mint */
+  --color-rose-600: #38bdf8; /* sky-400 */
+  --color-rose-650: #0ea5e9; /* sky-500 */
+  --color-rose-700: #bae6fd; /* sky-200 */
+  --color-rose-750: #e0f2fe; /* sky-100 */
+  --color-rose-800: #0a0f1d; /* dark navy background */
+  --color-rose-850: #111827; /* very dark container backdrop */
+  --color-rose-900: #02040a; /* header/footer backdrop */
+  --color-rose-955: #000105;
+}
+
+/* Ensure inputs, forms, selects, and text-fields have highly read/write focus behaviors in light and dark mode */
+::placeholder {
+  color: #475569 !important;
+  opacity: 1;
+}
+
+.dark ::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1;
+}
+
+.dark input, .dark textarea, .dark select, .dark select option, .dark option {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+/* Fix high contrast light text for elements styled with dark text utility classes */
+.dark .text-zinc-900,
+.dark .text-zinc-800,
+.dark .text-zinc-700,
+.dark .text-zinc-600,
+.dark .text-zinc-500,
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-slate-700,
+.dark .text-slate-600,
+.dark .text-slate-500,
+.dark .text-neutral-900,
+.dark .text-neutral-800,
+.dark .text-slate-950,
+.dark .text-indigo-950,
+.dark .text-emerald-950,
+.dark .text-amber-950,
+.dark .text-rose-950 {
+  color: #f8fafc !important;
+}
+
+.dark .text-zinc-400,
+.dark .text-slate-400,
+.dark .text-zinc-500,
+.dark .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+/* Fix background elements that should stay highly responsive */
+.dark .bg-white {
+  background-color: #1e293b !important;
+}
+
+.dark .border-rose-100, .dark .border-slate-200, .dark .border-slate-300 {
+  border-color: #334155 !important;
+}
+
+/* 4. Global text visibility in dark theme */
+.dark,
+.dark body,
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark h5,
+.dark h6,
+.dark p,
+.dark li,
+.dark label,
+.dark th,
+.dark td,
+.dark caption {
+  color: #f8fafc;
+}
+
+/* Fix badge text and alert containers inside dark mode so they don't blend */
+.dark .bg-amber-100, .dark .bg-amber-500\/10 {
+  background-color: rgba(245, 158, 11, 0.22) !important;
+}
+.dark .text-amber-950, .dark .text-amber-800, .dark .text-amber-600 {
+  color: #fdeb93 !important; /* Highly visible pastel gold/yellow content */
+}
+
+.dark .bg-emerald-100, .dark .bg-emerald-500\/10, .dark .bg-teal-100 {
+  background-color: rgba(16, 185, 129, 0.22) !important;
+}
+.dark .text-emerald-950, .dark .text-emerald-800, .dark .text-emerald-600 {
+  color: #a7f3d0 !important; /* Highly visible pastel mint */
+}
+
+.dark .bg-rose-100, .dark .bg-rose-500\/10, .dark .bg-red-100 {
+  background-color: rgba(239, 68, 68, 0.22) !important;
+}
+.dark .text-rose-950, .dark .text-rose-800, .dark .text-rose-600, .dark .text-red-800 {
+  color: #fca5a5 !important; /* Highly visible pastel rose */
+}
+
+.dark .bg-indigo-100, .dark .bg-indigo-500\/10 {
+  background-color: rgba(99, 102, 241, 0.22) !important;
+}
+.dark .text-indigo-950, .dark .text-indigo-800 {
+  color: #e0e7ff !important; /* Highly visible pastel blue/indigo */
+}
+
+/* Secondary outline button styles */
+.dark button.border, .dark button.border-2, .dark a.border {
+  color: #f8fafc !important;
+  border-color: #475569 !important;
+}
+.dark button.border:hover, .dark button.border-2:hover, .dark a.border:hover {
+  background-color: #334155 !important;
+  color: #ffffff !important;
+}
+
+/* Neon Glow & Contrast utilities for Dark Mode */
+.dark .neon-border-red {
+  border-color: rgba(239, 68, 68, 0.8) !important;
+  box-shadow: 0 0 15px -2px rgba(239, 68, 68, 0.35) !important;
+}
+
+.dark .neon-border-yellow {
+  border-color: rgba(245, 158, 11, 0.8) !important;
+  box-shadow: 0 0 15px -2px rgba(245, 158, 11, 0.35) !important;
+}
+
+.dark .neon-border-green {
+  border-color: rgba(16, 185, 129, 0.7) !important;
+  box-shadow: 0 0 15px -2px rgba(16, 185, 129, 0.3) !important;
+}
+
+.dark .neon-border-blue {
+  border-color: rgba(14, 165, 233, 0.7) !important;
+  box-shadow: 0 0 15px -2px rgba(14, 165, 233, 0.3) !important;
+}
+
+/* Elderly Dark Mode readability adjustments: slightly larger base fonts and stronger line space */
+.dark .text-xs {
+  font-size: 0.825rem !important; /* 13.2px instead of 12px for better readability */
+  line-height: 1.35 !important;
+}
+
+.dark .text-\[10px\] {
+  font-size: 11px !important;
+}
+
+.dark p, .dark li, .dark label, .dark select, .dark th, .dark td {
+  font-weight: 500 !important; /* switch regular 400 to medium 500 for high opacity visibility */
+}

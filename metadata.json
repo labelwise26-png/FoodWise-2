@@ -1,0 +1,11 @@
+{
+  "name": "Remix: Remix: FoodWise",
+  "description": "High-accuracy Malaysian smart scanner turning your device camera into an active barcode, ingredients, receipt, and product analyzer with hybrid OpenAI Vision and client-side Tesseract.js.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
